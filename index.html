@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roline Kariéra — Návrhy redesignu | DigiBrandLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --roline-primary: #004e8b;
+            --roline-dark: #002f52;
+            --roline-red: #e20f23;
+            --roline-light-bg: #f9faff;
+            --roline-white: #ffffff;
+            --roline-text: #4B4F58;
+        }
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            background: var(--roline-light-bg);
+            color: var(--roline-text);
+            font-size: 17px;
+        }
+        .header {
+            background: var(--roline-dark);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--roline-red);
+        }
+        .header-brand { color: var(--roline-white); font-size: 13px; opacity: 0.5; text-transform: uppercase; letter-spacing: 1.5px; }
+        .header-logo { color: var(--roline-white); font-size: 28px; font-weight: 700; letter-spacing: 4px; }
+        .header-tag { color: var(--roline-white); font-size: 12px; opacity: 0.4; text-transform: uppercase; letter-spacing: 1px; }
+
+        .hero {
+            background: linear-gradient(160deg, var(--roline-dark) 0%, var(--roline-primary) 100%);
+            padding: 60px 40px 50px;
+            text-align: center;
+        }
+        .hero-label { font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: var(--roline-red); font-weight: 600; margin-bottom: 12px; }
+        .hero-title { font-size: 2.6em; font-weight: 600; color: var(--roline-white); margin-bottom: 12px; line-height: 1.1; }
+        .hero-subtitle { font-size: 18px; color: rgba(255,255,255,0.6); max-width: 600px; margin: 0 auto; line-height: 1.5; }
+
+        .main { max-width: 1000px; margin: 0 auto; padding: 50px 40px 60px; }
+
+        .card {
+            background: var(--roline-white);
+            border-radius: 2px;
+            border: 2px solid #dde2eb;
+            margin-bottom: 32px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+        .card:hover { border-color: var(--roline-primary); }
+        .card-header {
+            padding: 28px 32px;
+            border-bottom: 1px solid #eef0f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .card-number {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
+            color: var(--roline-red);
+        }
+        .card-title {
+            font-size: 1.6em; font-weight: 700; color: var(--roline-dark);
+        }
+        .card-subtitle {
+            font-size: 15px; color: var(--roline-text); opacity: 0.6; margin-top: 4px;
+        }
+        .card-body { padding: 28px 32px; }
+        .card-section-label {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+            color: var(--roline-primary); margin-bottom: 12px;
+        }
+        .card-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .card-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 15px;
+            color: var(--roline-text);
+            line-height: 1.5;
+        }
+        .card-list li::before {
+            content: '';
+            width: 8px; height: 8px;
+            background: var(--roline-red);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 7px;
+        }
+        .card-list li.new::before { background: #28a745; }
+
+        .card-legend {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: var(--roline-text);
+            opacity: 0.5;
+            margin-bottom: 20px;
+        }
+        .card-legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .legend-dot {
+            width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+        }
+        .legend-dot.red { background: var(--roline-red); }
+        .legend-dot.green { background: #28a745; }
+
+        .card-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+            text-decoration: none;
+            padding: 12px 36px;
+            border: solid 2px var(--roline-primary);
+            border-radius: 2px;
+            color: var(--roline-primary);
+            background: transparent;
+            transition: all 0.2s;
+        }
+        .card-cta:hover { background: var(--roline-primary); color: var(--roline-white); }
+
+        .footer {
+            text-align: center; padding: 30px;
+            background: var(--roline-dark); color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+        .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        .footer a:hover { color: var(--roline-white); }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-brand">Klient: Roline</div>
+        <div class="header-logo">ROLINE</div>
+        <div class="header-tag">DigiBrandLab | Duben 2026</div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-label">Návrhy redesignu</div>
+        <div class="hero-title">Kariérní sekce webu</div>
+        <div class="hero-subtitle">3 nové stránky pro myroline.com/volne-pracovni-pozice/ — rozcestník, inzerát a kalkulačka výdělku.</div>
+    </div>
+
+    <div class="main">
+
+        <div class="card-legend">
+            <span><div class="legend-dot red"></div> Vylepšení oproti originálu</span>
+            <span><div class="legend-dot green"></div> Zcela nová funkce</span>
+        </div>
+
+        <!-- 1. Rozcestník -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-number">Stránka 01</div>
+                    <div class="card-title">Rozcestník kariérních pozic</div>
+                    <div class="card-subtitle">Hlavní vstupní stránka — nahrazuje současný seznam pozic</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-section-label">Co je nového a vylepšeného</div>
+                <ul class="card-list">
+                    <li>Dlaždicový grid 2x2 místo dlouhého seznamu — uchazeč se orientuje za 2-3 sekundy</li>
+                    <li>4 kategorie: Truckeři / Mechanici a skladníci / Back Office / Ostatní</li>
+                    <li>Hero sekce s fotkou a modrým overlay v barvách Roline</li>
+                    <li>Stats bar s klíčovými čísly (~200 zaměstnanců, 6 pozic, 3 lokace, 36 let)</li>
+                    <li class="new">Kontaktní formulář "Ozvi se nám!" — jméno + telefon, minimum tření</li>
+                    <li>Sekce "Proč pracovat v Roline" — 6 benefitů v přehledném gridu s ikonami</li>
+                    <li>Testimonials zaměstnanců — Gulár + Slavíková</li>
+                    <li>Celý design v brand barvách Roline (#004e8b, #002f52, #e20f23), font Fira Sans Condensed</li>
+                </ul>
+                <a href="kariera-rozcestnik.html" class="card-cta">Otevřít návrh &rarr;</a>
+            </div>
+        </div>
+
+        <!-- 2. Inzerát -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-number">Stránka 02</div>
+                    <div class="card-title">Inzerát — Řidič MKD</div>
+                    <div class="card-subtitle">Vzorový inzerát pozice — šablona pro všechny budoucí pozice</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-section-label">Co je nového a vylepšeného</div>
+                <ul class="card-list">
+                    <li>Header s názvem pozice a trasou (Cerhovice &rarr; Francie) místo generického titulku</li>
+                    <li class="new">4 klíčová čísla hned nahoře: 2 900 Kč/den | Turnus 8/6 | Pátek doma | DAF do 3,5 roku</li>
+                    <li>CTA "Chci jezdit" místo anglického "Details"</li>
+                    <li>Benefity s ikonami místo odrážkového seznamu</li>
+                    <li>Stručné požadavky bez korporátních frází ("bezúhonnost a spolehlivost" pryč)</li>
+                    <li class="new">Typický týden — timeline Po-Ne, řidič si reálně představí svůj týden (žádná konkurence tohle nemá)</li>
+                    <li>Zkrácená reference kolegy (Vlastimil Gulár) — ne celý odstavec</li>
+                    <li class="new">Sidebar vpravo s fotkou Adély Gužalovičové, telefonem, emailem a WhatsApp</li>
+                    <li class="new">"Životopis není podmínka — stačí zavolat." — odstraňuje největší bariéru</li>
+                    <li>Layout obsah + sidebar jako na původním webu Roline</li>
+                </ul>
+                <a href="inzerat-ridic-mkd.html" class="card-cta">Otevřít návrh &rarr;</a>
+            </div>
+        </div>
+
+        <!-- 3. Kalkulačka -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-number">Stránka 03</div>
+                    <div class="card-title">Kalkulačka výdělku</div>
+                    <div class="card-subtitle">Interaktivní nástroj — killer feature pro nábor řidičů</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-section-label">Co je nového a vylepšeného</div>
+                <ul class="card-list">
+                    <li class="new">Zcela nová stránka — žádný konkurent na Kladensku ani v logistice tohle nemá</li>
+                    <li class="new">Volba pozice: Řidič MKD / Řidič VKD</li>
+                    <li class="new">Volba turnusu: 8/6, 12/16, 5/9, Pondělí-pátek</li>
+                    <li class="new">Toggle bonusy: úspora paliva + beznehodovost</li>
+                    <li class="new">Živý přepočet výdělku — číslo se mění okamžitě při kliknutí</li>
+                    <li class="new">Rozpad na denní sazbu, počet dní, bonusy a celkem</li>
+                    <li class="new">CTA "Chci jezdit pro Roline" přímo pod výsledkem</li>
+                    <li>Sekce "K výdělku navíc dostaneš" — 4 benefity (vozy, telefon, oblečení, kuchyně)</li>
+                    <li class="new">Silný hook pro kampaně — "Kolik si u nás vyděláš?" jako reklama na FB/IG</li>
+                </ul>
+                <a href="kalkulacka-vydelku.html" class="card-cta">Otevřít návrh &rarr;</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Připravil <a href="https://digibrandlab.com">DigiBrandLab</a> | Duben 2026 | Pouze pro interní prezentaci
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roline Kariéra — Návrh rozcestníku | DigiBrandLab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --roline-primary: #004e8b;
+            --roline-dark: #002f52;
+            --roline-red: #e20f23;
+            --roline-light-bg: #f9faff;
+            --roline-footer-bg: #eef0f7;
+            --roline-white: #ffffff;
+            --roline-text: #4B4F58;
+        }
+
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            background: var(--roline-light-bg);
+            color: var(--roline-text);
+            font-size: 17px;
+        }
+
+        /* Header — napodobuje navigaci Roline webu */
+        .header {
+            background: var(--roline-dark);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--roline-red);
+        }
+        .header-brand {
+            color: var(--roline-white);
+            font-size: 13px;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .header-logo {
+            color: var(--roline-white);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+        .header-logo span {
+            color: var(--roline-red);
+        }
+        .header-tag {
+            color: var(--roline-white);
+            font-size: 12px;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero section */
+        .hero {
+            background-image: url('DSC03273.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 40px 70px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 47, 82, 0.78);
+        }
+        .hero-label {
+            position: relative;
+            z-index: 1;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--roline-red);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .hero-title {
+            position: relative;
+            z-index: 1;
+            font-size: 3em;
+            font-weight: 600;
+            color: var(--roline-white);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            position: relative;
+            z-index: 1;
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.5;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            background: var(--roline-white);
+            border-bottom: 3px solid var(--roline-primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .stat-item {
+            text-align: center;
+            padding: 48px 70px;
+            border-right: 1px solid #e8ecf2;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-number {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--roline-red);
+        }
+        .stat-number span {
+            color: var(--roline-red);
+        }
+        .stat-label {
+            font-size: 18px;
+            color: var(--roline-primary);
+            font-weight: 600;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Presentation wrapper */
+        .presentation {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 40px 60px;
+        }
+
+        /* Grid 4 blocks */
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .block-card {
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+        }
+        .block-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,47,82,0.2);
+        }
+
+        /* Block 1 — Za volantem */
+        .block-drivers {
+            background: linear-gradient(160deg, var(--roline-dark) 0%, var(--roline-primary) 100%);
+            color: var(--roline-white);
+        }
+
+        /* Block 2 — Dispečink */
+        .block-office {
+            background: var(--roline-primary);
+            color: var(--roline-white);
+        }
+
+        /* Block 3 — Servis */
+        .block-service {
+            background: var(--roline-white);
+            color: var(--roline-text);
+            border: 2px solid #dde2eb;
+        }
+        .block-service:hover {
+            border-color: var(--roline-primary);
+        }
+
+        /* Block 4 — Proč Roline */
+        .block-why {
+            background: linear-gradient(160deg, #1a1a2e 0%, var(--roline-dark) 100%);
+            color: var(--roline-white);
+            border-left: 4px solid var(--roline-red);
+        }
+
+        .block-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+        .block-badge {
+            display: inline-block;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 4px 10px;
+            border-radius: 2px;
+            margin-bottom: 12px;
+        }
+        .block-drivers .block-badge { background: var(--roline-red); color: var(--roline-white); }
+        .block-office .block-badge { background: rgba(255,255,255,0.15); color: var(--roline-white); }
+        .block-service .block-badge { background: var(--roline-light-bg); color: var(--roline-primary); border: 1px solid #dde2eb; }
+        .block-why .block-badge { background: var(--roline-red); color: var(--roline-white); }
+
+        .block-title {
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+        .block-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        .block-service .block-desc { opacity: 0.7; }
+
+        .block-positions {
+            font-size: 13px;
+            opacity: 0.5;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .block-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 10px 40px;
+            border: solid 2px;
+            border-radius: 2px;
+            transition: all 0.2s;
+        }
+        .block-drivers .block-cta {
+            background: var(--roline-white);
+            color: var(--roline-primary);
+            border-color: var(--roline-white);
+        }
+        .block-drivers .block-cta:hover {
+            background: transparent;
+            color: var(--roline-white);
+        }
+        .block-office .block-cta {
+            background: transparent;
+            color: var(--roline-white);
+            border-color: var(--roline-white);
+        }
+        .block-office .block-cta:hover {
+            background: var(--roline-white);
+            color: var(--roline-primary);
+        }
+        .block-service .block-cta {
+            background: var(--roline-primary);
+            color: var(--roline-white);
+            border-color: var(--roline-primary);
+        }
+        .block-service .block-cta:hover {
+            background: var(--roline-dark);
+            border-color: var(--roline-dark);
+        }
+        .block-why .block-cta {
+            background: var(--roline-red);
+            color: var(--roline-white);
+            border-color: var(--roline-red);
+        }
+        .block-why .block-cta:hover {
+            background: #c40d1e;
+            border-color: #c40d1e;
+        }
+
+        /* Decorative elements */
+        .block-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            opacity: 0.04;
+            background: white;
+        }
+        .block-service::before { background: var(--roline-primary); opacity: 0.03; }
+
+        /* Proč pracovat sekce */
+        .why-section {
+            background: var(--roline-white);
+            padding: 60px 40px;
+        }
+        .why-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .why-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--roline-red);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .why-title {
+            font-size: 2.6em;
+            font-weight: 600;
+            color: var(--roline-dark);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .why-subtitle {
+            font-size: 17px;
+            color: var(--roline-text);
+            opacity: 0.7;
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .why-item {
+            padding: 28px;
+            background: var(--roline-light-bg);
+            border-radius: 2px;
+            border-left: 3px solid var(--roline-primary);
+        }
+        .why-item-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        .why-item-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--roline-dark);
+            margin-bottom: 6px;
+        }
+        .why-item-desc {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--roline-text);
+            opacity: 0.75;
+        }
+        .why-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 12px 40px;
+            border: solid 2px var(--roline-primary);
+            border-radius: 2px;
+            color: var(--roline-primary);
+            background: transparent;
+            transition: all 0.2s;
+        }
+        .why-cta:hover {
+            background: var(--roline-primary);
+            color: var(--roline-white);
+        }
+
+        /* CTA formulář */
+        .cta-form-section {
+            background: var(--roline-light-bg);
+            padding: 60px 40px;
+            border-top: 3px solid var(--roline-red);
+        }
+        .cta-form-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .cta-form-title {
+            font-size: 2.6em;
+            font-weight: 600;
+            color: var(--roline-dark);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .cta-form-subtitle {
+            font-size: 17px;
+            color: var(--roline-text);
+            opacity: 0.7;
+            margin-bottom: 36px;
+        }
+        .cta-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: left;
+        }
+        .cta-form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .cta-form label {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--roline-primary);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .cta-form input,
+        .cta-form select,
+        .cta-form textarea {
+            width: 100%;
+            font-family: 'Fira Sans Condensed', sans-serif;
+            font-size: 16px;
+            padding: 12px 16px;
+            border: 2px solid #dde2eb;
+            border-radius: 2px;
+            background: var(--roline-white);
+            color: var(--roline-text);
+            transition: border-color 0.2s;
+        }
+        .cta-form input:focus,
+        .cta-form select:focus,
+        .cta-form textarea:focus {
+            outline: none;
+            border-color: var(--roline-primary);
+        }
+        .cta-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .cta-form-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 14px 50px;
+            border: solid 2px var(--roline-red);
+            border-radius: 2px;
+            background: var(--roline-red);
+            color: var(--roline-white);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+            align-self: center;
+        }
+        .cta-form-submit:hover {
+            background: #c40d1e;
+            border-color: #c40d1e;
+        }
+        .cta-form-note {
+            font-size: 13px;
+            color: var(--roline-text);
+            opacity: 0.5;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(160deg, var(--roline-dark) 0%, var(--roline-primary) 100%);
+            padding: 60px 40px;
+        }
+        .testimonials-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .testimonials-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--roline-red);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .testimonials-title {
+            font-size: 2.6em;
+            font-weight: 600;
+            color: var(--roline-white);
+            margin-bottom: 40px;
+            line-height: 1.1;
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .testimonial-card {
+            background: rgba(255,255,255,0.08);
+            border-radius: 2px;
+            padding: 32px;
+            border-left: 3px solid var(--roline-red);
+        }
+        .testimonial-quote {
+            font-size: 15px;
+            line-height: 1.7;
+            color: rgba(255,255,255,0.85);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .testimonial-quote::before {
+            content: '\201E';
+            font-size: 32px;
+            color: var(--roline-red);
+            line-height: 0;
+            vertical-align: -8px;
+            margin-right: 4px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--roline-white);
+            flex-shrink: 0;
+        }
+        .testimonial-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--roline-white);
+        }
+        .testimonial-role {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--roline-footer-bg);
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer strong { color: var(--roline-primary); }
+
+        /* Print */
+        @media print {
+            body { background: white; }
+            .block-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-brand">Návrh redesignu</div>
+        <div class="header-logo">ROLINE</div>
+        <div class="header-tag">DigiBrandLab | Duben 2026</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-label">Přidej se k Roline</div>
+        <div class="hero-title">Volné pracovní pozice</div>
+        <div class="hero-subtitle">Víme, že týmová práce a spokojení pracovníci jsou výchozím předpokladem úspěchu. Je nás už skoro 200.</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">~<span>200</span></div>
+            <div class="stat-label">zaměstnanců</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>6</span></div>
+            <div class="stat-label">otevřených pozic</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>3</span></div>
+            <div class="stat-label">lokace v ČR</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>36</span> let</div>
+            <div class="stat-label">na trhu</div>
+        </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="presentation">
+        <div class="blocks-grid">
+
+            <!-- Blok 1: Truckeři -->
+            <div class="block-card block-drivers">
+                <div class="block-icon">&#x1F69B;</div>
+                <div class="block-badge">Nejvíc pozic</div>
+                <div class="block-title">Hledáme nové truckery</div>
+                <div class="block-desc">Řidiči MKD, VKD a turnusoví řidiči. Moderní vozy DAF a VOLVO, pravidelné návraty domů, férové podmínky.</div>
+                <div class="block-positions">3 otevřené pozice | Cerhovice, Cheb</div>
+                <a href="#" class="block-cta">Zobrazit pozice &rarr;</a>
+            </div>
+
+            <!-- Blok 2: Mechanici a skladníci -->
+            <div class="block-card block-office">
+                <div class="block-icon">&#x1F527;</div>
+                <div class="block-badge">Servis &amp; sklad</div>
+                <div class="block-title">Hledáme nové mechaniky a skladníky</div>
+                <div class="block-desc">Mechanici pro servis trucků, pneuservis, údržba vozového parku. Skladníci v logistických centrech. Profesní růst a férové podmínky.</div>
+                <div class="block-positions">Otevřené pozice | Cheb, Cerhovice</div>
+                <a href="#" class="block-cta">Zobrazit pozice &rarr;</a>
+            </div>
+
+            <!-- Blok 3: Back Office -->
+            <div class="block-card block-service">
+                <div class="block-icon">&#x1F4CB;</div>
+                <div class="block-badge">Kancelář</div>
+                <div class="block-title">Back Office</div>
+                <div class="block-desc">Disponenti, dispečeři a administrativa. Práce s přepravními systémy, koordinace řidičů, podpora provozu.</div>
+                <div class="block-positions">2 otevřené pozice | Ruzyně, Cerhovice</div>
+                <a href="#" class="block-cta">Zobrazit pozice &rarr;</a>
+            </div>
+
+            <!-- Blok 4: Ostatní -->
+            <div class="block-card block-why">
+                <div class="block-icon">&#x2699;</div>
+                <div class="block-badge">Další příležitosti</div>
+                <div class="block-title">Ostatní</div>
+                <div class="block-desc">Další volné pozice napříč firmou. Brigády, sezónní práce a speciální příležitosti v rámci Roline.</div>
+                <div class="block-positions">Všechny lokace</div>
+                <a href="#" class="block-cta">Zobrazit pozice &rarr;</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA Formulář -->
+    <div class="cta-form-section">
+        <div class="cta-form-inner">
+            <div class="cta-form-title">Ozvi se nám!</div>
+            <div class="cta-form-subtitle">Nenašel jsi svou pozici? Nevadí — napiš nám a ozveme se ti. Rádi probereme možnosti.</div>
+
+            <form class="cta-form">
+                <div class="cta-form-row">
+                    <div>
+                        <label>Jméno</label>
+                        <input type="text" placeholder="Jan Novák">
+                    </div>
+                    <div>
+                        <label>Telefon</label>
+                        <input type="tel" placeholder="+420 777 123 456">
+                    </div>
+                </div>
+                <button type="submit" class="cta-form-submit">Ozvěte se mi &rarr;</button>
+                <div class="cta-form-note">Zavoláme vám do 2 pracovních dnů.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Proč pracovat v Roline -->
+    <div class="why-section">
+        <div class="why-inner">
+            <div class="why-label">Proč Roline</div>
+            <div class="why-title">Proč pracovat v Roline</div>
+            <div class="why-subtitle">Víme, že týmová práce a spokojení pracovníci jsou výchozím předpokladem úspěchu.<br><br>Je nás už skoro 200. Táhneme za jeden provaz a rádi se potkáme i mimo kancelář.</div>
+
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F4B0;</div>
+                    <div class="why-item-title">30+ let bez zpoždění výplat</div>
+                    <div class="why-item-desc">Za více než 30 let jsme nezpozdili výplaty našich zaměstnanců. Stabilní česká firma s historií.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F69A;</div>
+                    <div class="why-item-title">Spolehlivé vozy DAF a VOLVO</div>
+                    <div class="why-item-desc">Průměrné stáří vozového parku 3,5 roku. Vlastní servis i myčka.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F4DA;</div>
+                    <div class="why-item-title">Profesní růst</div>
+                    <div class="why-item-desc">Organizujeme semináře, školení a kurzy. Každý zaměstnanec má prostor se posouvat.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F37D;</div>
+                    <div class="why-item-title">ROLINE kuchyně</div>
+                    <div class="why-item-desc">Pravidelné pohoštění v Cerhovicích každou středu a vybrané pátky i v Chebu na bistru.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F389;</div>
+                    <div class="why-item-title">Teambuildingy a akce</div>
+                    <div class="why-item-desc">Pořádáme firemní akce pro zaměstnance i jejich rodinné příslušníky.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-item-icon">&#x1F4F1;</div>
+                    <div class="why-item-title">Výhodný mobilní tarif</div>
+                    <div class="why-item-desc">Levnější mobilní tarif s neomezeným voláním a 15 GB dat — i pro celou rodinu.</div>
+                </div>
+            </div>
+
+            <a href="#" class="why-cta">Více o hodnotách Roline &rarr;</a>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials">
+        <div class="testimonials-inner">
+            <div class="testimonials-label">Reference zaměstnanců</div>
+            <div class="testimonials-title">Co říkají naši kolegové</div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">Pracuji u této firmy jako dálkový řidič téměř tři roky a jsem s touto prací velmi spokojený. Atmosféra je skvělá — mám dobré zkušenosti s nadřízenými, skladníky i ostatními řidiči. Servis je pravidelný a na vysoké úrovni. Plat vždy odpovídá tomu, co bylo dohodnuto. Celkově hodnotím tuto práci velmi pozitivně.</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">VG</div>
+                        <div>
+                            <div class="testimonial-name">Vlastimil Gulár</div>
+                            <div class="testimonial-role">Řidič MKD</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">Ve společnosti ROLINE pracuji zatím krátce, ale už nyní mohu konstatovat, že se jedná o firmu s rodinným přístupem, kde si jako zaměstnanec nepřijdete anonymní. Zaměstnavatel je férový, co se týká dohodnutých pracovních podmínek, stejně tak platové ohodnocení je na dobré úrovni.</div>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MS</div>
+                        <div>
+                            <div class="testimonial-name">Ing. Miroslava Slavíková</div>
+                            <div class="testimonial-role">Administrativní správa škodních událostí</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Návrh připravil <strong>DigiBrandLab</strong> | Duben 2026 | Pouze pro interní prezentaci
+    </div>
+
+</body>
+</html>

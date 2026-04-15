@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roline — Kalkulačka výdělku řidiče | Návrh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --roline-primary: #004e8b;
+            --roline-dark: #002f52;
+            --roline-red: #e20f23;
+            --roline-light-bg: #f9faff;
+            --roline-white: #ffffff;
+            --roline-text: #4B4F58;
+            --roline-footer-bg: #eef0f7;
+        }
+
+        body {
+            font-family: 'Fira Sans Condensed', sans-serif;
+            background: var(--roline-light-bg);
+            color: var(--roline-text);
+            font-size: 17px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--roline-dark);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--roline-red);
+        }
+        .header-brand {
+            color: var(--roline-white);
+            font-size: 13px;
+            opacity: 0.5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .header-logo {
+            color: var(--roline-white);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+        .header-tag {
+            color: var(--roline-white);
+            font-size: 12px;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(160deg, var(--roline-dark) 0%, var(--roline-primary) 100%);
+            padding: 60px 40px 50px;
+            text-align: center;
+        }
+        .hero-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--roline-red);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .hero-title {
+            font-size: 3em;
+            font-weight: 600;
+            color: var(--roline-white);
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.65);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* Main content */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 40px 60px;
+        }
+
+        /* Calculator layout */
+        .calc-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* Left — inputs */
+        .calc-inputs {
+            background: var(--roline-white);
+            border-radius: 2px;
+            padding: 36px;
+            border: 2px solid #dde2eb;
+        }
+        .calc-inputs-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: var(--roline-dark);
+            margin-bottom: 28px;
+        }
+
+        .calc-group {
+            margin-bottom: 24px;
+        }
+        .calc-group:last-of-type {
+            margin-bottom: 0;
+        }
+        .calc-label {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--roline-primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Radio cards */
+        .radio-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .radio-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--roline-light-bg);
+            border: 2px solid #dde2eb;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .radio-card:hover {
+            border-color: var(--roline-primary);
+        }
+        .radio-card.active {
+            border-color: var(--roline-primary);
+            background: rgba(0,78,139,0.05);
+        }
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+        .radio-card.active .radio-dot {
+            border-color: var(--roline-primary);
+        }
+        .radio-card.active .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--roline-primary);
+        }
+        .radio-card-content {
+            flex: 1;
+        }
+        .radio-card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--roline-dark);
+        }
+        .radio-card-desc {
+            font-size: 13px;
+            color: var(--roline-text);
+            opacity: 0.6;
+            margin-top: 2px;
+        }
+
+        /* Toggle */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--roline-light-bg);
+            border: 2px solid #dde2eb;
+            border-radius: 2px;
+        }
+        .toggle-label-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--roline-dark);
+        }
+        .toggle-label-desc {
+            font-size: 13px;
+            color: var(--roline-text);
+            opacity: 0.6;
+        }
+        .toggle-switch {
+            width: 48px;
+            height: 26px;
+            background: #ccc;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+        .toggle-switch.active {
+            background: var(--roline-primary);
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+        }
+        .toggle-switch.active::after {
+            transform: translateX(22px);
+        }
+
+        /* Right — results */
+        .calc-results {
+            position: sticky;
+            top: 30px;
+        }
+        .result-main {
+            background: linear-gradient(160deg, var(--roline-dark) 0%, var(--roline-primary) 100%);
+            border-radius: 2px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .result-label {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 8px;
+        }
+        .result-amount {
+            font-size: 72px;
+            font-weight: 700;
+            color: var(--roline-white);
+            line-height: 1;
+        }
+        .result-amount span {
+            font-size: 36px;
+            opacity: 0.6;
+        }
+        .result-period {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        .result-breakdown {
+            background: var(--roline-white);
+            border-radius: 2px;
+            border: 2px solid #dde2eb;
+            margin-bottom: 16px;
+        }
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #eef0f5;
+        }
+        .breakdown-item:last-child { border-bottom: none; }
+        .breakdown-label {
+            font-size: 15px;
+            color: var(--roline-text);
+        }
+        .breakdown-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--roline-dark);
+        }
+        .breakdown-item.total {
+            background: var(--roline-light-bg);
+            border-bottom: none;
+        }
+        .breakdown-item.total .breakdown-label {
+            font-weight: 700;
+            color: var(--roline-dark);
+        }
+        .breakdown-item.total .breakdown-value {
+            color: var(--roline-red);
+            font-size: 18px;
+        }
+
+        .result-note {
+            font-size: 13px;
+            color: var(--roline-text);
+            opacity: 0.5;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .result-cta {
+            display: block;
+            text-align: center;
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            padding: 16px 40px;
+            border: solid 2px var(--roline-red);
+            border-radius: 2px;
+            background: var(--roline-red);
+            color: var(--roline-white);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .result-cta:hover {
+            background: #c40d1e;
+            border-color: #c40d1e;
+        }
+
+        /* Benefits strip */
+        .benefits {
+            background: var(--roline-white);
+            padding: 50px 40px;
+            border-top: 1px solid #e8ecf2;
+        }
+        .benefits-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .benefits-title {
+            font-size: 1.6em;
+            font-weight: 600;
+            color: var(--roline-dark);
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .benefit-item {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--roline-light-bg);
+            border-radius: 2px;
+            border-left: 3px solid var(--roline-primary);
+        }
+        .benefit-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .benefit-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--roline-dark);
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--roline-footer-bg);
+            color: #999;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer strong { color: var(--roline-primary); }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-brand">Návrh nové stránky</div>
+        <div class="header-logo">ROLINE</div>
+        <div class="header-tag">DigiBrandLab | Duben 2026</div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-label">Kariéra v Roline</div>
+        <div class="hero-title">Kolik si u nás vyděláš?</div>
+        <div class="hero-subtitle">Spočítej si orientační měsíční výdělek podle typu práce a turnusu. Žádné skryté podmínky.</div>
+    </div>
+
+    <!-- Calculator -->
+    <div class="main">
+        <div class="calc-layout">
+
+            <!-- Left — inputs -->
+            <div class="calc-inputs">
+                <div class="calc-inputs-title">Nastav si parametry</div>
+
+                <!-- Typ pozice -->
+                <div class="calc-group">
+                    <div class="calc-label">Typ pozice</div>
+                    <div class="radio-cards">
+                        <div class="radio-card active" onclick="selectCard(this, 'pozice'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Řidič MKD</div>
+                                <div class="radio-card-desc">Mezinárodní kamionová doprava</div>
+                            </div>
+                        </div>
+                        <div class="radio-card" onclick="selectCard(this, 'pozice'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Řidič VKD</div>
+                                <div class="radio-card-desc">Vnitrostátní kamionová doprava</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Turnus -->
+                <div class="calc-group">
+                    <div class="calc-label">Turnus</div>
+                    <div class="radio-cards" id="turnus-cards">
+                        <div class="radio-card active" data-turnus="8-6" onclick="selectCard(this, 'turnus'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Turnus 8/6</div>
+                                <div class="radio-card-desc">8 dní jízda, 6 dní volno</div>
+                            </div>
+                        </div>
+                        <div class="radio-card" data-turnus="12-16" onclick="selectCard(this, 'turnus'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Turnus 12/16</div>
+                                <div class="radio-card-desc">12 dní jízda, 16 dní volno</div>
+                            </div>
+                        </div>
+                        <div class="radio-card" data-turnus="5-9" onclick="selectCard(this, 'turnus'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Turnus 5/9</div>
+                                <div class="radio-card-desc">5 dní jízda, 9 dní volno</div>
+                            </div>
+                        </div>
+                        <div class="radio-card" data-turnus="pondeli-patek" onclick="selectCard(this, 'turnus'); calculate();">
+                            <div class="radio-dot"></div>
+                            <div class="radio-card-content">
+                                <div class="radio-card-title">Pondělí — pátek</div>
+                                <div class="radio-card-desc">Klasický týdenní režim, víkendy doma</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bonusy -->
+                <div class="calc-group">
+                    <div class="calc-label">Bonusy</div>
+                    <div class="toggle-row" onclick="toggleSwitch(this); calculate();" style="margin-bottom: 8px;">
+                        <div>
+                            <div class="toggle-label-text">Bonus za úsporu paliva</div>
+                            <div class="toggle-label-desc">Jezdíš úsporně? Odměníme tě.</div>
+                        </div>
+                        <div class="toggle-switch" id="bonus-palivo"></div>
+                    </div>
+                    <div class="toggle-row" onclick="toggleSwitch(this); calculate();">
+                        <div>
+                            <div class="toggle-label-text">Bonus za beznehodovost</div>
+                            <div class="toggle-label-desc">Žádná škodní událost = bonus navíc.</div>
+                        </div>
+                        <div class="toggle-switch" id="bonus-nehoda"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right — results -->
+            <div class="calc-results">
+                <div class="result-main">
+                    <div class="result-label">Orientační měsíční výdělek</div>
+                    <div class="result-amount" id="result-total">57 600 <span>Kč</span></div>
+                    <div class="result-period">čistého / měsíc</div>
+                </div>
+
+                <div class="result-breakdown">
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Denní sazba</div>
+                        <div class="breakdown-value" id="bd-sazba">2 900 Kč / den</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Pracovních dní / měsíc</div>
+                        <div class="breakdown-value" id="bd-dny">~17 dní</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Bonus palivo</div>
+                        <div class="breakdown-value" id="bd-palivo">—</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Bonus beznehodovost</div>
+                        <div class="breakdown-value" id="bd-nehoda">—</div>
+                    </div>
+                    <div class="breakdown-item total">
+                        <div class="breakdown-label">Celkem / měsíc</div>
+                        <div class="breakdown-value" id="bd-total">~57 600 Kč</div>
+                    </div>
+                </div>
+
+                <div class="result-note">Uvedené částky jsou orientační a mohou se lišit podle konkrétních podmínek, tras a zkušeností.</div>
+
+                <a href="#" class="result-cta">Chci jezdit pro Roline &rarr;</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Benefits -->
+    <div class="benefits">
+        <div class="benefits-inner">
+            <div class="benefits-title">K výdělku navíc dostaneš</div>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">&#x1F69A;</div>
+                    <div class="benefit-text">Moderní vozy DAF a VOLVO (stáří 3,5 roku)</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">&#x1F4F1;</div>
+                    <div class="benefit-text">Telefon s neomezeným voláním + tarif pro rodinu</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">&#x1F455;</div>
+                    <div class="benefit-text">Kvalitní firemní oblečení</div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">&#x1F37D;</div>
+                    <div class="benefit-text">Pravidelné pohoštění v ROLINE kuchyni</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Návrh připravil <strong>DigiBrandLab</strong> | Duben 2026 | Pouze pro interní prezentaci
+    </div>
+
+    <script>
+        // Data — ORIENTAČNÍ, Jirka doplní reálné sazby od Roline
+        const data = {
+            'mkd': {
+                '8-6':            { sazba: 2900, dny: 17 },
+                '12-16':          { sazba: 2900, dny: 13 },
+                '5-9':            { sazba: 2900, dny: 11 },
+                'pondeli-patek':  { sazba: 2900, dny: 22 }
+            },
+            'vkd': {
+                '8-6':            { sazba: 2100, dny: 17 },
+                '12-16':          { sazba: 2100, dny: 13 },
+                '5-9':            { sazba: 2100, dny: 11 },
+                'pondeli-patek':  { sazba: 2500, dny: 22 }
+            }
+        };
+
+        const bonusPalivo = 2000;
+        const bonusNehoda = 1500;
+
+        function selectCard(el, group) {
+            const parent = el.parentElement;
+            parent.querySelectorAll('.radio-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function toggleSwitch(row) {
+            const sw = row.querySelector('.toggle-switch');
+            sw.classList.toggle('active');
+        }
+
+        function getSelectedPozice() {
+            const cards = document.querySelectorAll('.calc-group')[0].querySelectorAll('.radio-card');
+            let idx = 0;
+            cards.forEach((c, i) => { if (c.classList.contains('active')) idx = i; });
+            return idx === 0 ? 'mkd' : 'vkd';
+        }
+
+        function getSelectedTurnus() {
+            const cards = document.getElementById('turnus-cards').querySelectorAll('.radio-card');
+            let turnus = '8-6';
+            cards.forEach(c => {
+                if (c.classList.contains('active')) turnus = c.dataset.turnus;
+            });
+            return turnus;
+        }
+
+        function formatNum(n) {
+            return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function calculate() {
+            const pozice = getSelectedPozice();
+            const turnus = getSelectedTurnus();
+            const d = data[pozice][turnus];
+
+            const hasPalivo = document.getElementById('bonus-palivo').classList.contains('active');
+            const hasNehoda = document.getElementById('bonus-nehoda').classList.contains('active');
+
+            const base = d.sazba * d.dny;
+            const bP = hasPalivo ? bonusPalivo : 0;
+            const bN = hasNehoda ? bonusNehoda : 0;
+            const total = base + bP + bN;
+
+            document.getElementById('result-total').innerHTML = formatNum(total) + ' <span>Kč</span>';
+            document.getElementById('bd-sazba').textContent = formatNum(d.sazba) + ' Kč / den';
+            document.getElementById('bd-dny').textContent = '~' + d.dny + ' dní';
+            document.getElementById('bd-palivo').textContent = hasPalivo ? '+' + formatNum(bonusPalivo) + ' Kč' : '—';
+            document.getElementById('bd-nehoda').textContent = hasNehoda ? '+' + formatNum(bonusNehoda) + ' Kč' : '—';
+            document.getElementById('bd-total').textContent = '~' + formatNum(total) + ' Kč';
+        }
+    </script>
+
+</body>
+</html>
